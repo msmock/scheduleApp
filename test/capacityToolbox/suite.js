@@ -15,23 +15,23 @@ const tests = [
 // iterate the tests
 for (let test of tests) {
 
-  var workerProcess = child_process.exec('node ' + test,
+    const workerProcess = child_process.exec('node ' + test,
 
-    function(error, stdout, stderr) {
+        function (error, stdout, stderr) {
 
-      if (error) {
-        // console.log(error.stack);
-      }
+            if (error) {
+                console.log(error.stack);
+            }
 
-      if (stdout) {
-        console.log('output :' + test);
-        console.log(stdout);
-      }
+            if (stdout) {
+                console.log('output :' + test);
+                console.log(stdout);
+            }
 
-      if (stderr) {
-        console.log('output :' + test);
-        console.log(stderr);
-      }
+            if (stderr) {
+                console.log('output :' + test);
+                console.log(stderr);
+            }
 
-    });
+        });
 }

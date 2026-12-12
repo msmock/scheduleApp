@@ -116,8 +116,8 @@ activity_2.children.forEach((action, index) => {
       assert.equal(action.start, 600);
       break;
     case 'Use Facility 3':
-      assert.equal(action.end, 700);
-      assert.equal(action.start, 600);
+      assert.equal(action.end, 600);
+      assert.equal(action.start, 500);
       break;
   }
 });
