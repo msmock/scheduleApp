@@ -34,7 +34,7 @@ app.use('/activity', activityRouter);
 app.use('/api', apiRouter);
 
 // initialize the world model
-const initializer = require('./lib/initializer');
+const initializer = require('./appModel');
 initializer.init();
 
 // catch 404 and forward to error handler

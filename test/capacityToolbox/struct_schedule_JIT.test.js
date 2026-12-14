@@ -4,19 +4,35 @@ const algorithm = require('../../lib/algorithm');
 const { model, createActors, actionsByName } = require('./helpers');
 
 describe('structured schedule (JIT)', () => {
+
   let actions;
 
   before(() => {
     const activity = model.createActivity('Test Activity', 'Series');
 
     const child1 = activity.buildActivity('Child 1', 'Series');
-    child1.buildAction('Produce Product 1', ['Product 1'], { quantity: 5, duration: 0 });
-    child1.buildAction('Use Facility 1', ['Facility 1'], { quantity: 1, duration: 3000 });
 
-    // NOTE: named 'Child 1' in the original as well
-    const child2 = activity.buildActivity('Child 1', 'Series');
-    child2.buildAction('Consume Ingredient 1', ['Ingredient 1'], { quantity: -5, duration: 0 });
-    child2.buildAction('Consume Ingredient 2', ['Ingredient 2'], { quantity: -10, duration: 0 });
+    child1.buildAction('Produce Product 1', ['Product 1'], {
+      quantity: 5,
+      duration: 0
+    });
+
+    child1.buildAction('Use Facility 1', ['Facility 1'], {
+      quantity: 1,
+      duration: 3000
+    });
+
+    const child2 = activity.buildActivity('Child 2', 'Series');
+
+    child2.buildAction('Consume Ingredient 1', ['Ingredient 1'], {
+      quantity: -5,
+      duration: 0
+    });
+
+    child2.buildAction('Consume Ingredient 2', ['Ingredient 2'], {
+      quantity: -10,
+      duration: 0
+    });
 
     const actors = createActors([
       ['Ingredient 1', 20, [[0, 0], [2000, 10]]],
