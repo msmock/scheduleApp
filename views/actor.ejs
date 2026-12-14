@@ -5,10 +5,8 @@
 <%- include('./partials/nav.ejs') %>
 
 <div class="container">
-    <h4>
-        <%= title %>
-    </h4>
-    <table>
+    <h4><%= title %></h4>
+    <table class="table table-striped table-hover">
         <thead>
         <tr>
             <th>Type</th>
@@ -16,24 +14,22 @@
             <th>Bound</th>
         </tr>
         </thead>
-        <tr>
-            <% for (let i = 0; i < actor.states.length; i++){ %>
-        <tr>
-            <td>
-                <%= actor.states[i].type %>
-            </td>
-            <td>
-                <a href="actor?name=<%= actor.name %>&state=<%= actor.states[i].name %> "><%= actor.states[i].name %></a>
-            </td>
-            <td>
-                <%= actor.states[i].bound %>
-            </td>
-        </tr>
+        <tbody>
+        <% for (let i = 0; i < actor.states.length; i++){ %>
+            <tr>
+                <td>
+                    <%= actor.states[i].type %>
+                </td>
+                <td>
+                    <a href="actor?name=<%= actor.name %>&state=<%= actor.states[i].name %> "><%= actor.states[i].name %></a>
+                </td>
+                <td>
+                    <%= actor.states[i].bound %>
+                </td>
+            </tr>
         <% } %>
+        </tbody>
     </table>
 </div>
 </body>
-
-<!--JavaScript at end of body for optimized loading-->
-<script type="text/javascript" src="javascripts/materialize.min.js"></script>
 </html>

@@ -4,9 +4,10 @@
 <body>
 <%- include('./partials/nav.ejs') %>
 
-<div class="row s12"></div>
-<div class="row s12">
-    <svg class="col s12" id="gantt" viewBox="0 0 800 600"></svg>
+<div class="container-fluid">
+    <div class="row">
+        <svg class="col-12" id="gantt" viewBox="0 0 800 600"></svg>
+    </div>
 </div>
 
 </body>
@@ -22,7 +23,7 @@
         const cellOptEven = {fill: "#FFFFFF", stroke: "#A0A0A0", strokeWidth: 0.5, "fill-opacity": 0.5};
         const cellOptOdd = {fill: "#F0F0F0", stroke: "#A0A0A0", strokeWidth: 0.5, "fill-opacity": 0.5};
         const tickOpt = {fill: "#F0F0F0", stroke: "#A0A0A0", strokeWidth: 1, "fill-opacity": 0.5};
-        const actionSymbolOpt = {fill: "#00695c", stroke: "#00695c", strokeWidth: 0.5, "fill-opacity": 0.5};
+        const actionSymbolOpt = {fill: "#3361DE", stroke: "#3361DE", strokeWidth: 0.5, "fill-opacity": 0.5};
         const txtOpt = {'font-size': 9, 'font-family': '"Helvetica", Helvetica, Sans-serif', fill: "#404040"};
         const btnOpt = {fill: "#A0A0A0", stroke: "#A0A0A0", strokeWidth: 0.5, "fill-opacity": 0.85};
         const btnTxtOpt = {'font-size': 13, 'font-family': '"Helvetica", Helvetica, Sans-serif', fill: "#FFFFFF", 'text-anchor': 'middle'};
@@ -548,6 +549,7 @@
 
                     const actionSymbol = paper.rect(x, 8, width, 9, 2, 2).attr(actionSymbolOpt);
                     actionSymbol.node.source = action;
+                    actionSymbol.node.style.cursor = "pointer";
 
                     const startDate = new Date(action.start).toString('d.M.yyyy HH:mm:ss');
                     const endDate = new Date(action.end).toString('d.M.yyyy HH:mm:ss');
@@ -564,7 +566,4 @@
         }
     };
 </script>
-
-<!--JavaScript at end of body for optimized loading-->
-<script type="text/javascript" src="javascripts/materialize.min.js"></script>
 </html>
