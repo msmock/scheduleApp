@@ -4,26 +4,25 @@ const model = require('../lib/model');
 const router = express.Router();
 
 
-router.get('/', function(req, res, next) {
+router.get('/', function(req, res) {
 
-  const container = model.getContainer();
+  const { name: actorName, state } = req.query;
 
-  if (req.query.name && req.query.state) {
+  if (!actorName) return;
 
+  const actor = model.getContainer().actors.get(actorName);
+
+  if (state) {
     res.render('state', {
-      title: 'State: ' + req.query.name + '/' + req.query.state,
-      state: container.actors.get(req.query.name).state(req.query.state)
+      title: `State: ${actorName}/${state}`,
+      state: actor.state(state)
     });
-
-  } else if (req.query.name) {
-
+  } else {
     res.render('actor', {
-      title: 'Actor: ' + req.query.name,
-      actor: container.actors.get(req.query.name)
+      title: `Actor: ${actorName}`,
+      actor
     });
-
   }
-
 });
 
 module.exports = router;

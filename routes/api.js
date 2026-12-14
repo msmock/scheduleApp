@@ -9,28 +9,31 @@ router.get('/', function(req, res, next) {
   });
 });
 
+/**
+ * get all activities
+ */
 router.get('/activities', function(req, res, next) {
   const container = model.getContainer();
   res.json(Array.from(container.activities.values()));
 });
 
+/**
+ * get all actors
+ */
 router.get('/actors', function(req, res, next) {
   const container = model.getContainer();
   res.json(Array.from(container.actors.values()));
 });
 
-router.get('/actions', function(req, res, next) {
-
+/**
+ * return all actions which have a start and end date
+ */
+router.get('/actions', function(req, res) {
   const container = model.getContainer();
-  const activities = Array.from(container.activities.values()).filter(
-      activity => activity.start && activity.end);
 
-  const actions = [];
-  for (let activity of activities){
-    const children = activity.actions();
-    for (let child of children)
-      actions.push(child);
-  }
+  const actions = Array.from(container.activities.values())
+      .filter(activity => activity.start && activity.end)
+      .flatMap(activity => activity.actions());
 
   res.json(actions);
 });
