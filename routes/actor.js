@@ -3,7 +3,9 @@ const model = require('../lib/model');
 
 const router = express.Router();
 
-
+/**
+ * get the state of an actor
+ */
 router.get('/', function(req, res) {
 
   const { name: actorName, state } = req.query;

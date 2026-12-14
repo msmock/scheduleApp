@@ -4,58 +4,40 @@ const algorithm = require('../lib/algorithm');
 
 const router = express.Router();
 
+router.get('/', function(req, res) {
 
-router.get('/', function(req, res, next) {
+  const { name, action, date, time, mode } = req.query;
 
-  const container = model.getContainer();
-
-  if (req.query.name && req.query.action === 'scheduleDialog') {
-
-    res.render('scheduleForm', {
-      title: 'Activity: ' + req.query.name,
-      activity: container.activities.get(req.query.name)
-    });
-
-  } else if (req.query.name && req.query.action === 'schedule') {
-
-    const activity = container.activities.get(req.query.name);
-    const actors = container.actors;
-    const date = new Date(req.query.date+'T'+req.query.time);
-
-    algorithm.schedule(activity, actors, date.getTime(), req.query.mode);
-
-    res.render('activities', {
-      title: 'Activities: ',
-      activities: Array.from(container.activities.values())
-    });
-
-  } else if (req.query.name && req.query.action === 'release') {
-
-    const activity = container.activities.get(req.query.name);
-    const actors = container.actors;
-
-    algorithm.release(activity, actors);
-
-    res.render('activities', {
-      title: 'Activities: ',
-      activities: Array.from(container.activities.values())
-    });
-
-  } else if (req.query.name) {
-
-    res.render('activity', {
-      title: 'Activity: ' + req.query.name,
-      activity: container.activities.get(req.query.name)
-    });
-
-  } else {
-
-    res.render('index', {
-      title: 'Schedule App'
-    });
+  if (!name) {
+    return res.render('index', { title: 'Schedule App' });
   }
 
-});
+  const container = model.getContainer();
+  const { activities, actors } = container;
+  const activity = activities.get(name);
 
+  const renderList = () => res.render('activities', {
+    title: 'Activities: ',
+    activities: Array.from(activities.values())
+  });
+
+  switch (action) {
+
+    case 'scheduleDialog':
+      return res.render('scheduleForm', { title: `Activity: ${name}`, activity });
+
+    case 'schedule':
+      algorithm.schedule(activity, actors, new Date(`${date}T${time}`).getTime(), mode);
+      return renderList();
+
+    case 'release':
+      algorithm.release(activity, actors);
+      return renderList();
+
+    default:
+      return res.render('activity', { title: `Activity: ${name}`, activity });
+
+  }
+});
 
 module.exports = router;

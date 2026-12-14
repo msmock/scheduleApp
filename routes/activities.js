@@ -3,7 +3,9 @@ const model = require('../lib/model');
 
 const router = express.Router();
 
-
+/**
+ * get all activities
+ */
 router.get('/', function(req, res, next) {
 
   const container = model.getContainer();
