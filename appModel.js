@@ -293,7 +293,5 @@ function init() {
 
 // the module definition
 module.exports = {
-    init: function () {
-        return init();
-    }
-};
+    init: init
+}
