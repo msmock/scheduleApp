@@ -36,61 +36,25 @@ function buildActivity(name) {
         duration: 2 * HOURS
     });
 
-    child_1.buildAction('Use Facility 2', ['Facility 2'], {
-        quantity: 1,
-        duration: 2 * HOURS // 2 hours
+    child_1.buildAction('Consume Ingredient 1', ['Ingredient 1'], {
+        quantity: -5,
+        duration: 0
     });
 
     // next child activity
     const child_2 = activity.buildActivity('Child 2', 'Series');
 
-    child_2.buildAction('Use Facility 3', ['Facility 3'], {
+    child_2.buildAction('Use Facility 2', ['Facility 2'], {
         quantity: 1,
         duration: 2 * HOURS// 2 hours
     });
 
-    child_2.buildAction('Consume Ingredient 1', ['Ingredient 1'], {
+    child_2.buildAction('Consume Ingredient 3', ['Ingredient 2'], {
         quantity: -5,
         duration: 0
     });
 
-    child_2.buildAction('Consume Ingredient 2', ['Ingredient 2'], {
-        quantity: -10,
-        duration: 0
-    });
-
-    // next child activity
-    const child_3 = activity.buildActivity('Child 3', 'Series');
-
-    child_3.buildAction('Use Facility 4', ['Facility 4'], {
-        quantity: 1,
-        duration: 4 * HOURS
-    });
-
-    child_3.buildAction('Consume Ingredient 3', ['Ingredient 3'], {
-        quantity: -5,
-        duration: 0
-    });
-
-    child_3.buildAction('Consume Ingredient 4', ['Ingredient 4'], {
-        quantity: -10,
-        duration: 0
-    });
-
-    // next child activity
-    const child_4 = activity.buildActivity('Child 4', 'Series');
-
-    child_4.buildAction('Use Facility 4', ['Facility 5'], {
-        quantity: 1,
-        duration: 4 * HOURS // 8 hours
-    });
-
-    child_4.buildAction('Consume Ingredient 3', ['Ingredient 5'], {
-        quantity: -5,
-        duration: 0
-    });
-
-    child_4.buildAction('Consume Ingredient 4', ['Ingredient 6'], {
+    child_2.buildAction('Consume Ingredient 3', ['Ingredient 3'], {
         quantity: -10,
         duration: 0
     });
@@ -175,36 +139,6 @@ function init() {
     actor.release = toolbox.release;
     actors.set(actor.name, actor);
 
-    // new actor
-    actor = model.createActor('Ingredient 4');
-    state = actor.buildState('capacity');
-    state.bound = 100;
-    state.setValue(0, 100);
-
-    // set actor's policies
-    actor.schedule = toolbox.schedule;
-    actor.charge = toolbox.charge;
-    actor.release = toolbox.release;
-    actors.set(actor.name, actor);
-
-    // new actor
-    actor = model.createActor('Ingredient 5');
-    state = actor.buildState('capacity');
-    state.bound = 100;
-    state.setValue(0, 100);
-
-    // set actor's policies
-    actor.schedule = toolbox.schedule;
-    actor.charge = toolbox.charge;
-    actor.release = toolbox.release;
-    actors.set(actor.name, actor);
-
-    // new actor
-    actor = model.createActor('Ingredient 6');
-    state = actor.buildState('capacity');
-    state.bound = 100;
-    state.setValue(0, 100);
-
     // set actor's policies
     actor.schedule = toolbox.schedule;
     actor.charge = toolbox.charge;
@@ -251,32 +185,6 @@ function init() {
     actors.set(actor.name, actor);
 
     // new actor
-    actor = model.createActor('Facility 4');
-    state = actor.buildState('capacity');
-    state.bound = 1; // only 1
-    state.setValue(0, 0);
-
-    // set actor's policies
-    actor.schedule = toolbox.schedule;
-    actor.charge = toolbox.charge;
-    actor.release = toolbox.release;
-
-    actors.set(actor.name, actor);
-
-    // new actor
-    actor = model.createActor('Facility 5');
-    state = actor.buildState('capacity');
-    state.bound = 2;
-    state.setValue(0, 0);
-
-    // set actor's policies
-    actor.schedule = toolbox.schedule;
-    actor.charge = toolbox.charge;
-    actor.release = toolbox.release;
-
-    actors.set(actor.name, actor);
-
-    // new actor
     actor = model.createActor('Product 1');
     state = actor.buildState('capacity');
     state.bound = 200;
@@ -288,7 +196,6 @@ function init() {
     actor.release = toolbox.release;
 
     actors.set(actor.name, actor);
-
 }
 
 // the module definition
