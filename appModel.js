@@ -1,5 +1,5 @@
 /**
- * Example world model for capacity planning
+ * Example world modelTests for capacity planning
  */
 const model = require('./lib/model');
 const toolbox = require('./lib/capacityPlanning');
