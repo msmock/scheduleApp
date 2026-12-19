@@ -1,10 +1,16 @@
 The apps toolbox uses debug for logging. To activate use the debug prefix on the command
 line:
 
-DEBUG=schedule:* npm start   
+DEBUG=schedule:* npm start  
 
+# Run all test files in the test directory
+node --test
+
+# Run a specific test file
+node --test capacityToolboxTests/booking_flat.test.js
+
+# Browser app
 http://localhost:3000
-
 
 # Tasks
 
