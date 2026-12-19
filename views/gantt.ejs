@@ -451,8 +451,9 @@
             const paper = Snap("#gantt");
             paper.clear();
 
-            // unique actors, and a map of actor -> their actions
-            const actors = [...new Set(allActions.map(action => action.actorChosen))];
+            // unique actors, sorted by name
+            const actors = [...new Set(allActions.map(action => action.actorChosen))]
+                .sort((a, b) => String(a).localeCompare(String(b)));
 
             const actionsOnActor = new Map();
             for (const action of allActions) {

@@ -20,14 +20,14 @@ function buildActivity(name) {
     const activity = model.createActivity(name, 'Series');
 
     // first child activity
-    const child_1 = activity.buildActivity('Child 1', 'Group');
+    const child_1 = activity.buildActivity('Child 1', 'Series');
 
     child_1.buildAction('Produce Product 1', ['Product 1'], {
         quantity: 5,
         duration: 0
     });
 
-    child_1.buildAction('Use Facility 1', ['Facility 1'], {
+    child_1.buildAction('Use Facility 1', ['Facility 1', 'Facility 2'], {
         quantity: 1,
         duration: HOUR
     });
@@ -40,7 +40,7 @@ function buildActivity(name) {
     // next child activity
     const child_2 = activity.buildActivity('Child 2', 'Series');
 
-    child_2.buildAction('Use Facility 2', ['Facility 2'], {
+    child_2.buildAction('Use Facility 3', ['Facility 3'], {
         quantity: 1,
         duration: 2 * HOUR// 2 hours
     });
@@ -157,7 +157,7 @@ function init() {
     // new actor
     actor = model.createActor('Facility 2');
     state = actor.buildState('capacity');
-    state.bound = 2;
+    state.bound = 1;
     state.setValue(0, 0);
 
     // set actor's policies
