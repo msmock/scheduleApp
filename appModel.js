@@ -5,13 +5,9 @@ const model = require('./lib/model');
 const toolbox = require('./lib/capacityPlanning');
 
 // ----- time constants (ms) -----
-const SECONDS = 1000;
-const MINUTES = 60 * SECONDS;
-const HOURS = 60 * MINUTES;
-const DAYS = 24 * HOURS;
-const WEEKS = 7 * DAYS;
-const MONTHS = 30 * DAYS;
-const YEARS = 365 * DAYS;
+const SECOND = 1000;
+const MINUTE = 60 * SECOND;
+const HOUR = 60 * MINUTE;
 
 /**
  * sort of template to create an activity
@@ -24,7 +20,7 @@ function buildActivity(name) {
     const activity = model.createActivity(name, 'Series');
 
     // first child activity
-    const child_1 = activity.buildActivity('Child 1', 'Series');
+    const child_1 = activity.buildActivity('Child 1', 'Group');
 
     child_1.buildAction('Produce Product 1', ['Product 1'], {
         quantity: 5,
@@ -33,7 +29,7 @@ function buildActivity(name) {
 
     child_1.buildAction('Use Facility 1', ['Facility 1'], {
         quantity: 1,
-        duration: 2 * HOURS
+        duration: HOUR
     });
 
     child_1.buildAction('Consume Ingredient 1', ['Ingredient 1'], {
@@ -46,7 +42,7 @@ function buildActivity(name) {
 
     child_2.buildAction('Use Facility 2', ['Facility 2'], {
         quantity: 1,
-        duration: 2 * HOURS// 2 hours
+        duration: 2 * HOUR// 2 hours
     });
 
     child_2.buildAction('Consume Ingredient 3', ['Ingredient 2'], {

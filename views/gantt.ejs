@@ -26,7 +26,12 @@
         const actionSymbolOpt = {fill: "#3361DE", stroke: "#3361DE", strokeWidth: 0.5, "fill-opacity": 0.5};
         const txtOpt = {'font-size': 9, 'font-family': '"Helvetica", Helvetica, Sans-serif', fill: "#404040"};
         const btnOpt = {fill: "#A0A0A0", stroke: "#A0A0A0", strokeWidth: 0.5, "fill-opacity": 0.85};
-        const btnTxtOpt = {'font-size': 13, 'font-family': '"Helvetica", Helvetica, Sans-serif', fill: "#FFFFFF", 'text-anchor': 'middle'};
+        const btnTxtOpt = {
+            'font-size': 13,
+            'font-family': '"Helvetica", Helvetica, Sans-serif',
+            fill: "#FFFFFF",
+            'text-anchor': 'middle'
+        };
 
         // ----- layout constants -----
         const headerHeight = 40;
@@ -52,7 +57,7 @@
             {unit: 'months', ms: MONTH},
             {unit: 'weeks', ms: WEEK},
             {unit: 'days', ms: DAY},
-            {unit: 'twelveHours', ms: 12*HOUR},
+            {unit: 'twelveHours', ms: 12 * HOUR},
             {unit: 'hours', ms: HOUR},
             {unit: 'fifteenMinutes', ms: 15 * MINUTE},
             {unit: 'fiveMinutes', ms: 5 * MINUTE},
@@ -91,16 +96,16 @@
                 duration: DAY
             },
             twelveHours: {
-                round: d => d.at({hour: d.getHours() - (d.getHours() % 12), minute:0, second: 0, millisecond: 0}),
+                round: d => d.at({hour: d.getHours() - (d.getHours() % 12), minute: 0, second: 0, millisecond: 0}),
                 step: d => d.add(12).hour(),
                 format: 'HH:mm',
-                duration: 12*HOUR
+                duration: 12 * HOUR
             },
             sixHours: {
-                round: d => d.at({hour: d.getHours() - (d.getHours() % 6), minute:0, second: 0, millisecond: 0}),
+                round: d => d.at({hour: d.getHours() - (d.getHours() % 6), minute: 0, second: 0, millisecond: 0}),
                 step: d => d.add(6).hour(),
                 format: 'HH:mm',
-                duration: 6*HOUR
+                duration: 6 * HOUR
             },
             hours: {
                 round: d => d.at({minute: 0, second: 0}),
@@ -112,13 +117,13 @@
                 round: d => d.at({minute: d.getMinutes() - (d.getMinutes() % 15), second: 0, millisecond: 0}),
                 step: d => d.add(15).minutes(),
                 format: 'HH:mm',
-                duration: 15*MINUTE
+                duration: 15 * MINUTE
             },
             fiveMinutes: {
                 round: d => d.at({minute: d.getMinutes() - (d.getMinutes() % 5), second: 0, millisecond: 0}),
                 step: d => d.add(5).minutes(),
                 format: 'HH:mm',
-                duration: 5*MINUTE
+                duration: 5 * MINUTE
             },
             minutes: {
                 round: d => d.at({second: 0, millisecond: 0}),
@@ -130,13 +135,13 @@
                 round: d => d.at({second: d.getSeconds() - (d.getSeconds() % 15), millisecond: 0}),
                 step: d => d.add(15).second(),
                 format: 'HH:mm:ss',
-                duration: 15*SECOND
+                duration: 15 * SECOND
             },
             fiveSeconds: {
                 round: d => d.at({second: d.getSeconds() - (d.getSeconds() % 5), millisecond: 0}),
                 step: d => d.add(5).second(),
                 format: 'HH:mm:ss',
-                duration: 5*SECOND
+                duration: 5 * SECOND
             },
             seconds: {
                 round: d => d.at({millisecond: 0}),
@@ -385,6 +390,24 @@
         }
 
         /**
+         * get all actions that are active at the given time, i.e. whose start is
+         * before and whose end is after the time.
+         *
+         * actions - the list of actions as delivered by /api/actions
+         * time    - the time in ms
+         * actor   - optional, restricts the result to the actions of this actor
+         *
+         * returns - the array of matching actions
+         */
+        function getActionsAt(actions, time, actor) {
+            return actions.filter(a =>
+                a.start <= time && a.end >= time &&
+                (actor === undefined || a.actorChosen === actor)
+            );
+        }
+
+
+        /**
          * draw the tick lines and labels
          */
         function drawTicks(paper, tickDrawArea, resolution, timeRange, dateY, innerHeight) {
@@ -392,7 +415,7 @@
             const config = TICK_CONFIG[resolution.unit];
             if (!config) return;
 
-            const scale = (totalWidth - labelWidth)/ timeRange.span;
+            const scale = (totalWidth - labelWidth) / timeRange.span;
 
             const drawTick = date => {
 
@@ -414,7 +437,6 @@
                 if (date.getTime() >= timeRange.earliest) drawTick(date);
             }
         }
-
 
 
         /**
@@ -462,7 +484,7 @@
             // footer cell
             const footerCell = paper.g();
             const y = headerHeight + (actors.length) * rowHeight;
-            footerCell.append(paper.rect(0, y , range, footerHeight, 2, 2).attr(cellOptEven));
+            footerCell.append(paper.rect(0, y, range, footerHeight, 2, 2).attr(cellOptEven));
             footerCell.transform(`translate(${labelWidth} 0)`);
 
             // zoom out button, drawn into the footer cell
@@ -515,6 +537,10 @@
                     // convert to time
                     const time = xToTime(svgX * svgScale, timeRange.earliest, scale);
                     console.log('clicked at x=%s, time=%s', svgX, new Date(time));
+
+                    // all actions of this actor active at the clicked time
+                    const active = getActionsAt(allActions, time, actor);
+                    console.log('actions at %s:', new Date(time), active.map(a => a.locator));
                 });
 
                 // add double click listener to zoom out

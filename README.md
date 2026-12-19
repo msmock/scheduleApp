@@ -15,24 +15,12 @@ http://localhost:3000
 - DONE: adjust timelines in Gantt to fill the whole area
 
 - TBD: make activities selectable and implement a 'schedule all' function;
-- TBD: Make header mobile collapse for small screen width;
-
 - TBD functional: Adapt capacity planning to select from actors which fit best!
-- TBD write a test for it
 
 
 # Review results
 
 ## Medium priority
-
-- **Unnecessary export wrapping** — `algorithm.js` and `capacityPlanning.js` do:
-  ```js
-  schedule: function(activity, actors, time, mode) {
-    return schedule(activity, actors, time, mode);
-  }
-  ```
-  This just re-wraps the existing named function for no behavioral reason — `schedule: schedule` (or exporting the
-  function directly) is equivalent and simpler.
 
 - **Redundant reset in `release()`** (`algorithm.js:80-81`) — `activity.end`/`activity.start` are set to `undefined`
   *inside* the `forEach` over children, so it happens once per child instead of once per activity. Harmless but worth
