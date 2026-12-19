@@ -13,9 +13,12 @@ http://localhost:3000
 - DONE: Add actions to schedule and release activities;
 - DONE: Add Gantt Chart
 - DONE: adjust timelines in Gantt to fill the whole area
+- DONE: Adapt capacity planning to select from actors which fit best.
 
+
+- TBD: test for best fit actor selection
 - TBD: make activities selectable and implement a 'schedule all' function;
-- TBD functional: Adapt capacity planning to select from actors which fit best!
+
 
 
 # Review results

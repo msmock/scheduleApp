@@ -10,9 +10,13 @@ function activity(name) {
   return act;
 }
 
+// Treat both undefined and null as "not set"
+const isUnset = value => value === undefined || value === null;
+
 describe('release, loose (due dates spread out)', () => {
   let facility;
   let product;
+  let activities;
 
   before(() => {
     const actors = createActors([
@@ -22,11 +26,11 @@ describe('release, loose (due dates spread out)', () => {
     facility = actors.get('Facility 1');
     product = actors.get('Product 1');
 
-    const acts = [activity('Act 1'), activity('Act 2'), activity('Act 3')];
+    activities = [activity('Act 1'), activity('Act 2'), activity('Act 3')];
     const dueDates = [20000, 30000, 40000];
 
-    acts.forEach((act, i) => algorithm.schedule(act, actors, dueDates[i], 'ASAP'));
-    acts.forEach(act => algorithm.release(act, actors));
+    activities.forEach((act, i) => algorithm.schedule(act, actors, dueDates[i], 'ASAP'));
+    activities.forEach(act => algorithm.release(act, actors));
   });
 
   it('removes all product changes from the timeline', () => {
@@ -37,5 +41,31 @@ describe('release, loose (due dates spread out)', () => {
     assert.equal(facility.states[0].timeline.length, 1);
   });
 
-  // TBD: verify that all start and end dates as well as the changes are removed
+  it('removes the start and end dates of all actions', () => {
+    activities.forEach(act => {
+      assert.ok(act.children.length > 0, `${act.name}: expected actions to be present`);
+      act.children.forEach(action => {
+        assert.ok(isUnset(action.startDate), `${act.name}/${action.name}: startDate should be unset`);
+        assert.ok(isUnset(action.endDate), `${act.name}/${action.name}: endDate should be unset`);
+      });
+    });
+  });
+
+  it('removes the changes recorded on all actions', () => {
+    activities.forEach(act => {
+      act.children.forEach(action => {
+        const changes = action.changes;
+        assert.ok(
+            isUnset(changes) || changes.length === 0,
+            `${act.name}/${action.name}: changes should be removed`
+        );
+      });
+    });
+  });
+
+  it('leaves the timelines with only their initial entry', () => {
+    assert.deepEqual(product.states[0].timeline[0].time ?? 0, 0);
+    assert.deepEqual(facility.states[0].timeline[0].time ?? 0, 0);
+  });
+  
 });
