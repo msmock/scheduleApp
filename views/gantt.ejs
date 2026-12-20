@@ -55,13 +55,6 @@
             "fill-opacity": 0.85
         };
 
-        const tooltippOpt = {
-            fill: "#d3c913",
-            stroke: "#d3c913",
-            strokeWidth: 0.5,
-            "fill-opacity": 0.85
-        };
-
         const txtOpt = {
             'font-size': 9,
             'font-family': '"Helvetica", Helvetica, Sans-serif',
@@ -442,9 +435,8 @@
          * returns - the array of matching actions
          */
         function getActionsAt(actions, time, actor) {
-            return actions.filter(a =>
-                a.start <= time && a.end >= time &&
-                (actor === undefined || a.actorChosen === actor)
+            return actions.filter(action => action.start <= time && action.end >= time &&
+                (actor === undefined || action.actorChosen === actor)
             );
         }
 
@@ -634,14 +626,6 @@
                     const actionSymbol = paper.rect(x, 8, width, 9, 2, 2).attr(actionSymbolOpt);
                     actionSymbol.node.source = action;
                     actionSymbol.node.style.cursor = "pointer";
-
-                    // add a popup note
-                    // const startDate = new Date(action.start).toString('d.M.yyyy HH:mm:ss');
-                    // const endDate = new Date(action.end).toString('d.M.yyyy HH:mm:ss');
-                    // const title = Snap.parse(
-                    //     `<title>Action: \nName: ${action.name}\nStart: ${startDate}\nEnd: ${endDate}\nPath: ${action.locator}</title>`
-                    //);
-                    //actionSymbol.append(title);
 
                     drawArea.append(actionSymbol);
                 }
