@@ -22,7 +22,7 @@ http://localhost:3000
 - DONE: Adapt capacity planning to select from actors which fit best.
 
 
-- TBD: test for best fit actor selection
+- TBD: add a calendar to actors
 - TBD: make activities selectable and implement a 'schedule all' function;
 
 
