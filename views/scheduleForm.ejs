@@ -5,14 +5,13 @@
 <%- include('./partials/nav.ejs') %>
 
 <div class="container">
+
     <h4><%= title %></h4>
-    <p>
-        Schedule selected activity:
-    </p>
-    <form action="/activity" class="col-md-6 col-lg-4">
+    <p>Schedule selected activity:</p>
+
+    <form action="/activity/schedule" class="col-md-6 col-lg-4">
 
         <input type="hidden" name="name" value="<%= activity.name %>">
-        <input type="hidden" name="action" value="schedule">
 
         <!-- the mode selection -->
         <div class="form-check">

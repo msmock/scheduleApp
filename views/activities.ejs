@@ -45,9 +45,9 @@ const options = {
                 <!-- the action link -->
                 <td>
                 <% if (activities[i].start && activities[i].end) { %>
-                    <a class="link-success" href="activity?name=<%= activities[i].name %>&action=release">Release</a>
+                    <a class="link-success" href="/activity/release?name=<%= activities[i].name %>">Release</a>
                 <% } else { %>
-                    <a class="link-primary" href="activity?name=<%= activities[i].name %>&action=scheduleDialog">Schedule</a>
+                    <a class="link-primary" href="/activity/dialog?name=<%= activities[i].name %>">Schedule</a>
                 <% } %>
                 </td>
             </tr>

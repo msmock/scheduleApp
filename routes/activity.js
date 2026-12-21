@@ -4,40 +4,93 @@ const algorithm = require('../lib/algorithm');
 
 const router = express.Router();
 
-router.get('/', function(req, res) {
+/**
+ *
+ */
+router.get('/', function (req, res) {
 
-  const { name, action, date, time, mode } = req.query;
+    const {name, action, date, time, mode} = req.query;
 
-  if (!name) {
-    return res.render('index', { title: 'Schedule App' });
-  }
+    if (!name) {
+        return res.render('index', {title: 'Schedule App'});
+    }
 
-  const container = model.getContainer();
-  const { activities, actors } = container;
-  const activity = activities.get(name);
+    const container = model.getContainer();
+    const {activities} = container;
+    const activity = activities.get(name);
 
-  const renderList = () => res.render('activities', {
-    title: 'Activities: ',
-    activities: Array.from(activities.values())
-  });
+    return res.render('activity', {title: `Activity: ${name}`, activity});
 
-  switch (action) {
-
-    case 'scheduleDialog':
-      return res.render('scheduleForm', { title: `Activity: ${name}`, activity });
-
-    case 'schedule':
-      algorithm.schedule(activity, actors, new Date(`${date}T${time}`).getTime(), mode);
-      return renderList();
-
-    case 'release':
-      algorithm.release(activity, actors);
-      return renderList();
-
-    default:
-      return res.render('activity', { title: `Activity: ${name}`, activity });
-
-  }
 });
+
+/**
+ *
+ */
+router.get('/schedule', function (req, res) {
+
+    const {name, date, time, mode} = req.query;
+
+    if (!name) {
+        return res.render('index', {title: 'Schedule App'});
+    }
+
+    const container = model.getContainer();
+    const {activities, actors} = container;
+    const activity = activities.get(name);
+
+    algorithm.schedule(activity, actors, new Date(`${date}T${time}`).getTime(), mode);
+
+    const renderList = () => res.render('activities', {
+        title: 'Activities: ',
+        activities: Array.from(activities.values())
+    });
+
+    return renderList();
+});
+
+/**
+ *
+ */
+router.get('/release', function (req, res) {
+
+    const {name} = req.query;
+
+    if (!name) {
+        return res.render('index', {title: 'Schedule App'});
+    }
+
+    const container = model.getContainer();
+    const {activities, actors} = container;
+    const activity = activities.get(name);
+
+    algorithm.release(activity, actors);
+
+    const renderList = () => res.render('activities', {
+        title: 'Activities: ',
+        activities: Array.from(activities.values())
+    });
+
+    return renderList();
+
+});
+
+/**
+ *
+ */
+router.get('/dialog', function (req, res) {
+
+    const {name, date, time, mode} = req.query;
+
+    if (!name) {
+        return res.render('index', {title: 'Schedule App'});
+    }
+
+    const container = model.getContainer();
+    const {activities, actors} = container;
+    const activity = activities.get(name);
+
+    return res.render('scheduleForm', {title: `Activity: ${name}`, activity});
+});
+
 
 module.exports = router;
