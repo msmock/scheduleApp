@@ -12,6 +12,43 @@ node --test capacityToolboxTests/booking_flat.test.js
 # Browser app
 http://localhost:3000
 
+# API 
+
+## Actors
+
+# Query 
+
+To query an actor, do:
+```
+curl -X POST http://localhost:3000/actor -H "Content-Type: application/json" -d '{"name":"Ingredient 1"}'
+```
+
+To query an actor state, do:
+```
+curl -X POST http://localhost:3000/actor -H "Content-Type: application/json" -d '{"name":"Ingredient 1", "state":"capacity"}'
+```
+
+## Activity
+
+### Query
+
+```
+curl -X POST http://localhost:3000/activity -H "Content-Type: application/json" -d '{"name":"Act 2"}'
+```
+
+## Schedule
+
+```
+curl -X POST http://localhost:3000/activity/schedule -H "Content-Type: application/json" -d '{"name":"Act 2","date":"2027-01-15","time":"14:30","mode":"ASAP"}'
+```
+
+## Release
+
+```
+curl -X POST http://localhost:3000/activity/release -H "Content-Type: application/json" -d '{"name":"Act 2"}'
+```
+
+
 # Tasks
 
 - DONE: Write a initializer which adds all actors and activities;

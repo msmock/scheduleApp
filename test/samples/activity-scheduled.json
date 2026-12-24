@@ -1,0 +1,183 @@
+{
+  "activity": {
+    "type": "Activity",
+    "name": "Act 2",
+    "locator": "Act 2",
+    "ordering": "Series",
+    "start": 1800019800000,
+    "end": 1800030600000,
+    "children": [
+      {
+        "type": "Activity",
+        "name": "Child 1",
+        "locator": "Act 2/Child 1",
+        "ordering": "Series",
+        "start": 1800027000000,
+        "end": 1800030600000,
+        "children": [
+          {
+            "type": "Action",
+            "name": "Produce Product 1",
+            "locator": "Act 2/Child 1/Produce Product 1",
+            "target": {
+              "quantity": 5,
+              "duration": 0
+            },
+            "actorOptions": [
+              "Product 1"
+            ],
+            "actorChosen": "Product 1",
+            "start": 1800030600000,
+            "end": 1800030600000,
+            "changes": [
+              {
+                "type": "Change",
+                "state": "capacity",
+                "value": 5,
+                "time": 1800030600000
+              }
+            ]
+          },
+          {
+            "type": "Action",
+            "name": "Use Facility 1",
+            "locator": "Act 2/Child 1/Use Facility 1",
+            "target": {
+              "quantity": 1,
+              "duration": 3600000
+            },
+            "actorOptions": [
+              "Facility 1",
+              "Facility 2"
+            ],
+            "actorChosen": "Facility 1",
+            "start": 1800027000000,
+            "end": 1800030600000,
+            "changes": [
+              {
+                "type": "Change",
+                "state": "capacity",
+                "value": 1,
+                "time": 1800027000000
+              },
+              {
+                "type": "Change",
+                "state": "capacity",
+                "value": -1,
+                "time": 1800030600000
+              }
+            ]
+          },
+          {
+            "type": "Action",
+            "name": "Consume Ingredient 1",
+            "locator": "Act 2/Child 1/Consume Ingredient 1",
+            "target": {
+              "quantity": -5,
+              "duration": 0
+            },
+            "actorOptions": [
+              "Ingredient 1"
+            ],
+            "actorChosen": "Ingredient 1",
+            "start": 1800027000000,
+            "end": 1800027000000,
+            "changes": [
+              {
+                "type": "Change",
+                "state": "capacity",
+                "value": -5,
+                "time": 1800027000000
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "Activity",
+        "name": "Child 2",
+        "locator": "Act 2/Child 2",
+        "ordering": "Series",
+        "start": 1800019800000,
+        "end": 1800027000000,
+        "children": [
+          {
+            "type": "Action",
+            "name": "Use Facility 3",
+            "locator": "Act 2/Child 2/Use Facility 3",
+            "target": {
+              "quantity": 1,
+              "duration": 7200000
+            },
+            "actorOptions": [
+              "Facility 3"
+            ],
+            "actorChosen": "Facility 3",
+            "start": 1800019800000,
+            "end": 1800027000000,
+            "changes": [
+              {
+                "type": "Change",
+                "state": "capacity",
+                "value": 1,
+                "time": 1800019800000
+              },
+              {
+                "type": "Change",
+                "state": "capacity",
+                "value": -1,
+                "time": 1800027000000
+              }
+            ]
+          },
+          {
+            "type": "Action",
+            "name": "Consume Ingredient 3",
+            "locator": "Act 2/Child 2/Consume Ingredient 3",
+            "target": {
+              "quantity": -5,
+              "duration": 0
+            },
+            "actorOptions": [
+              "Ingredient 2"
+            ],
+            "actorChosen": "Ingredient 2",
+            "start": 1800019800000,
+            "end": 1800019800000,
+            "changes": [
+              {
+                "type": "Change",
+                "state": "capacity",
+                "value": -5,
+                "time": 1800019800000
+              }
+            ]
+          },
+          {
+            "type": "Action",
+            "name": "Consume Ingredient 3",
+            "locator": "Act 2/Child 2/Consume Ingredient 3",
+            "target": {
+              "quantity": -10,
+              "duration": 0
+            },
+            "actorOptions": [
+              "Ingredient 3"
+            ],
+            "actorChosen": "Ingredient 3",
+            "start": 1800019800000,
+            "end": 1800019800000,
+            "changes": [
+              {
+                "type": "Change",
+                "state": "capacity",
+                "value": -10,
+                "time": 1800019800000
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

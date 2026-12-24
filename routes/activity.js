@@ -3,9 +3,66 @@ const model = require('../lib/model');
 const algorithm = require('../lib/algorithm');
 
 const router = express.Router();
+const parseJson = express.json();
+
+const MODES = ['JIT', 'ASAP'];
+
+/**
+ * Serialize a value object to JSON. It converts Maps and Sets to JSON friendly values and
+ * cuts circular references.
+ */
+function serialize(value, ancestors = new Set()) {
+
+    if (value === null || typeof value !== 'object')
+        return value;
+
+    if (typeof value.toJSON === 'function')
+        return value.toJSON();
+
+    if (ancestors.has(value))
+        return '[Circular]';
+
+    ancestors.add(value);
+
+    let result;
+
+    if (value instanceof Map) {
+        result = Object.fromEntries(Array.from(value, ([k, v]) => [k, serialize(v, ancestors)]));
+    } else if (Array.isArray(value) || value instanceof Set) {
+        result = Array.from(value, v => serialize(v, ancestors));
+    } else {
+        result = Object.fromEntries(Object.entries(value).map(([k, v]) => [k, serialize(v, ancestors)]));
+    }
+
+    ancestors.delete(value);
+    return result;
+}
+
+/**
+ * looks up the activity named in the JSON body, answering 400/404 if that fails
+ */
+function loadActivity(req, res, next) {
+
+    const {name} = req.body || {};
+
+    if (!name) {
+        return res.status(400).json({error: 'name is required'});
+    }
+
+    const {activities, actors} = model.getContainer();
+    const activity = activities.get(name);
+
+    if (!activity) {
+        return res.status(404).json({error: `activity not found: ${name}`});
+    }
+
+    Object.assign(res.locals, {activity, activities, actors});
+    return next();
+}
 
 /**
  * get the details of an activity by name
+ *
  * @param name the activity's name
  */
 router.get('/', function (req, res) {
@@ -45,16 +102,15 @@ router.get('/schedule', function (req, res) {
 
     algorithm.schedule(activity, actors, new Date(`${date}T${time}`).getTime(), mode);
 
-    const renderList = () => res.render('activities', {
+    return res.render('activities', {
         title: 'Activities: ',
         activities: Array.from(activities.values())
     });
-
-    return renderList();
 });
 
 /**
  * release (unplan) a scheduled  activity
+ *
  * @param name the activity's name
  */
 router.get('/release', function (req, res) {
@@ -71,13 +127,10 @@ router.get('/release', function (req, res) {
 
     algorithm.release(activity, actors);
 
-    const renderList = () => res.render('activities', {
+    return res.render('activities', {
         title: 'Activities: ',
         activities: Array.from(activities.values())
     });
-
-    return renderList();
-
 });
 
 /**
@@ -93,11 +146,69 @@ router.get('/dialog', function (req, res) {
     }
 
     const container = model.getContainer();
-    const {activities, actors} = container;
+    const {activities} = container;
     const activity = activities.get(name);
 
     return res.render('scheduleForm', {title: `Activity: ${name}`, activity});
 });
 
+/**
+ * return an activity as json
+ *
+ * body: {"name": "..."}
+ */
+router.post('/', parseJson, loadActivity, function (req, res) {
+    return res.json({activity: serialize(res.locals.activity)});
+});
+
+/**
+ * schedule an activity via api.
+ *
+ * body: {"name": "...", "date": "YYYY-MM-DD", "time": "HH:mm", "mode": "JIT" | "ASAP"}
+ */
+router.post('/schedule', parseJson, loadActivity, function (req, res) {
+
+    const {date, time, mode} = req.body;
+    const {activity, activities, actors} = res.locals;
+
+    if (!date || !time || !mode) {
+        return res.status(400).json({error: 'date, time and mode are required'});
+    }
+
+    if (!MODES.includes(mode)) {
+        return res.status(400).json({error: `mode must be one of: ${MODES.join(', ')}`});
+    }
+
+    const timestamp = new Date(`${date}T${time}`).getTime();
+
+    if (Number.isNaN(timestamp)) {
+        return res.status(400).json({error: 'invalid date or time'});
+    }
+
+    algorithm.schedule(activity, actors, timestamp, mode);
+
+    return res.json({activity: serialize(res.locals.activity)});
+});
+
+/**
+ * release an activity by name
+ *
+ * body: {"name": "..."}
+ */
+router.post('/release', parseJson, loadActivity, function (req, res) {
+
+    const {activity, activities, actors} = res.locals;
+
+    algorithm.release(activity, actors);
+
+    return res.json({activity: serialize(res.locals.activity)});
+});
+
+/**
+ * body: {"name": "..."}, returns the data the schedule dialog needs
+ */
+router.post('/dialog', parseJson, loadActivity, function (req, res) {
+    return res.json({activity: serialize(res.locals.activity), modes: MODES});
+});
 
 module.exports = router;

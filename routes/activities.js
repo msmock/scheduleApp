@@ -14,6 +14,7 @@ router.get('/', function(req, res, next) {
       title: 'Activities',
       activities: Array.from(container.activities.values())
     });
+
 });
 
 module.exports = router;
