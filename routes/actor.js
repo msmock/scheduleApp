@@ -12,7 +12,7 @@ function serialize(value, ancestors = new Set()) {
     if (value === null || typeof value !== 'object')
         return value;
 
-    if (typeof value.toJSON === 'function')
+    if (typeof value === 'function')
         return value.toJSON();
 
     if (ancestors.has(value))
@@ -66,25 +66,21 @@ router.post('/', express.json(), function (req, res) {
 
     const {name: actorName, state} = req.body || {};
 
-    if (!actorName) {
+    if (!actorName)
         return res.status(400).json({error: 'name is required'});
-    }
 
     const actor = model.getContainer().actors.get(actorName);
 
-    if (!actor) {
+    if (!actor)
         return res.status(404).json({error: `actor not found: ${actorName}`});
-    }
 
-    if (!state) {
+    if (!state)
         return res.json({actor: serialize(actor)});
-    }
 
     const actorState = actor.state(state);
 
-    if (actorState === undefined) {
+    if (actorState === undefined)
         return res.status(404).json({error: `state not found: ${state}`});
-    }
 
     return res.json({state: serialize(actorState)});
 });

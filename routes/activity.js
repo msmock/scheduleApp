@@ -45,16 +45,14 @@ function loadActivity(req, res, next) {
 
     const {name} = req.body || {};
 
-    if (!name) {
+    if (!name)
         return res.status(400).json({error: 'name is required'});
-    }
 
     const {activities, actors} = model.getContainer();
     const activity = activities.get(name);
 
-    if (!activity) {
+    if (!activity)
         return res.status(404).json({error: `activity not found: ${name}`});
-    }
 
     Object.assign(res.locals, {activity, activities, actors});
     return next();
@@ -69,9 +67,8 @@ router.get('/', function (req, res) {
 
     const {name} = req.query;
 
-    if (!name) {
+    if (!name)
         return res.render('index', {title: 'Schedule App'});
-    }
 
     const container = model.getContainer();
     const {activities} = container;
@@ -92,9 +89,8 @@ router.get('/schedule', function (req, res) {
 
     const {name, date, time, mode} = req.query;
 
-    if (!name || !date || !time || !mode) {
+    if (!name || !date || !time || !mode)
         return res.render('index', {title: 'Schedule App'});
-    }
 
     const container = model.getContainer();
     const {activities, actors} = container;
@@ -117,9 +113,8 @@ router.get('/release', function (req, res) {
 
     const {name} = req.query;
 
-    if (!name) {
+    if (!name)
         return res.render('index', {title: 'Schedule App'});
-    }
 
     const container = model.getContainer();
     const {activities, actors} = container;
@@ -141,15 +136,73 @@ router.get('/dialog', function (req, res) {
 
     const {name} = req.query;
 
-    if (!name) {
+    if (!name)
         return res.render('index', {title: 'Schedule App'});
-    }
 
     const container = model.getContainer();
     const {activities} = container;
     const activity = activities.get(name);
 
     return res.render('scheduleForm', {title: `Activity: ${name}`, activity});
+});
+
+/**
+ * validates the input and schedules several activities, in the order given
+ */
+function scheduleBatch(res, {names, date, time, mode}) {
+
+    if (!names || !date || !time || !mode)
+        return res.status(400).json({error: 'names, date, time and mode are required'});
+
+    if (!Array.isArray(names) || names.length === 0 ||
+        !names.every(n => typeof n === 'string' && n))
+        return res.status(400).json({error: 'names must be a non-empty array of strings'});
+
+    if (!MODES.includes(mode))
+        return res.status(400).json({error: `mode must be one of: ${MODES.join(', ')}`});
+
+    const timestamp = new Date(`${date}T${time}`).getTime();
+    if (Number.isNaN(timestamp))
+        return res.status(400).json({error: 'invalid date or time'});
+
+    const {activities, actors} = model.getContainer();
+    const uniqueNames = [...new Set(names)];
+
+    // check every name before scheduling anything
+    const missing = uniqueNames.filter(n => !activities.get(n));
+    if (missing.length)
+        return res.status(404).json({error: `activities not found: ${missing.join(', ')}`});
+
+    const selected = uniqueNames.map(n => activities.get(n));
+    selected.forEach(a => algorithm.schedule(a, actors, timestamp, mode));
+
+    return res.json({activities: selected.map(a => serialize(a))});
+}
+
+/**
+ * schedule several activities
+ *
+ * query: names (JSON array), date, time, mode
+ */
+router.get('/schedule/batch', function (req, res) {
+
+    let names;
+    try {
+        names = req.query.names && JSON.parse(req.query.names);
+    } catch (e) {
+        return res.status(400).json({error: 'names must be valid JSON'});
+    }
+
+    return scheduleBatch(res, {...req.query, names});
+});
+
+/**
+ * schedule several activities via api
+ *
+ * body: {"names": ["..."], "date": "YYYY-MM-DD", "time": "HH:mm", "mode": "JIT" | "ASAP"}
+ */
+router.post('/schedule/batch', parseJson, function (req, res) {
+    return scheduleBatch(res, req.body || {});
 });
 
 /**
@@ -169,21 +222,17 @@ router.post('/', parseJson, loadActivity, function (req, res) {
 router.post('/schedule', parseJson, loadActivity, function (req, res) {
 
     const {date, time, mode} = req.body;
-    const {activity, activities, actors} = res.locals;
+    const {activity, actors} = res.locals;
 
-    if (!date || !time || !mode) {
+    if (!date || !time || !mode)
         return res.status(400).json({error: 'date, time and mode are required'});
-    }
 
-    if (!MODES.includes(mode)) {
+    if (!MODES.includes(mode))
         return res.status(400).json({error: `mode must be one of: ${MODES.join(', ')}`});
-    }
 
     const timestamp = new Date(`${date}T${time}`).getTime();
-
-    if (Number.isNaN(timestamp)) {
+    if (Number.isNaN(timestamp))
         return res.status(400).json({error: 'invalid date or time'});
-    }
 
     algorithm.schedule(activity, actors, timestamp, mode);
 
@@ -197,7 +246,7 @@ router.post('/schedule', parseJson, loadActivity, function (req, res) {
  */
 router.post('/release', parseJson, loadActivity, function (req, res) {
 
-    const {activity, activities, actors} = res.locals;
+    const {activity, actors} = res.locals;
 
     algorithm.release(activity, actors);
 

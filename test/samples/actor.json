@@ -1,0 +1,35 @@
+{
+  "actor": {
+    "type": "Actor",
+    "name": "Ingredient 1",
+    "states": [
+      {
+        "type": "State",
+        "name": "capacity",
+        "timeline": [
+          {
+            "type": "Value",
+            "time": 0,
+            "value": 100
+          },
+          {
+            "type": "Value",
+            "time": 1796151600000,
+            "value": 90
+          },
+          {
+            "type": "Value",
+            "time": 1796158800000,
+            "value": 80
+          },
+          {
+            "type": "Value",
+            "time": 1796166000000,
+            "value": 70
+          }
+        ],
+        "bound": 100
+      }
+    ]
+  }
+}
