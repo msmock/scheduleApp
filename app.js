@@ -6,12 +6,15 @@ const cookieParser = require('cookie-parser');
 const logger = require('morgan');
 
 // the HTTP routes
-const indexRouter = require('./routes/index');
-const actorsRouter = require('./routes/actors');
-const actorRouter = require('./routes/actor');
-const activitiesRouter = require('./routes/activities');
-const activityRouter = require('./routes/activity');
-const apiRouter = require('./routes/api');
+const indexRouter = require('./routes/ui');
+const actorsRouter = require('./routes/ui/actors');
+const actorRouter = require('./routes/ui/actor');
+const activitiesRouter = require('./routes/ui/activities');
+const activityRouter = require('./routes/ui/activity');
+
+// api
+const activityApi = require('./routes/api/activity');
+const actorApi = require('./routes/api/actor');
 
 // the app
 const app = express();
@@ -26,13 +29,16 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// the HTTP routes
+// the HTTP routes for the UI
 app.use('/', indexRouter);
 app.use('/actors', actorsRouter);
 app.use('/actor', actorRouter);
 app.use('/activities', activitiesRouter);
 app.use('/activity', activityRouter);
-app.use('/api', apiRouter);
+
+// the api
+app.use('/api/v1/activity', activityApi);
+app.use('/api/v1/actor', actorApi);
 
 // initialize the world model
 const initializer = require('./appModel');

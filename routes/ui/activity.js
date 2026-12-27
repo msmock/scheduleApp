@@ -1,6 +1,6 @@
 const express = require('express');
-const model = require('../lib/model');
-const algorithm = require('../lib/algorithm');
+const model = require('../../lib/model');
+const algorithm = require('../../lib/algorithm');
 
 const router = express.Router();
 const parseJson = express.json();
@@ -146,7 +146,7 @@ router.get('/dialog', function (req, res) {
     const {activities} = container;
     const activity = activities.get(name);
 
-    return res.render('scheduleBatchForm', {title: `Activity: ${name}`, activity});
+    return res.render('scheduleForm', {title: `Activity: ${name}`, activity});
 });
 
 /**

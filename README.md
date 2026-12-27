@@ -57,10 +57,11 @@ curl -X POST http://localhost:3000/activity/release -H "Content-Type: applicatio
 - DONE: Add Gantt Chart
 - DONE: adjust timelines in Gantt to fill the whole area
 - DONE: Adapt capacity planning to select from actors which fit best.
+- TDONE: make activities selectable and implement a 'schedule selected' function
 
-
+- TBD: fix bug in JIT planning of appModel.js
 - TBD: add a calendar to actors
-- TBD: make activities selectable and implement a 'schedule all' function;
+
 
 
 

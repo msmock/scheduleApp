@@ -212,7 +212,7 @@
                     render(JSON.parse(this.responseText));
                 }
             };
-            xhttp.open("GET", "/api/actions", true);
+            xhttp.open("GET", "/activities/actions", true);
             xhttp.setRequestHeader("Content-type", "application/json");
             xhttp.send();
         }
@@ -428,7 +428,7 @@
          * get all actions that are active at the given time, i.e. whose start is
          * before and whose end is after the time.
          *
-         * actions - the list of actions as delivered by /api/actions
+         * actions - the list of scheduled actions
          * time    - the time in ms
          * actor   - optional, restricts the result to the actions of this actor
          *

@@ -1,5 +1,5 @@
 const express = require('express');
-const model = require('../lib/model');
+const model = require('../../lib/model');
 
 const router = express.Router();
 
