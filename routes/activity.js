@@ -167,7 +167,7 @@ router.get('/schedule/batch', function (req, res) {
 
     const {date, time, mode} = req.query;
 
-    names = JSON.parse(req.query.names);
+    let names = JSON.parse(req.query.names);
 
     if (!names || !date || !time || !mode)
         return res.status(400).json({error: 'names, date, time and mode are required'});
@@ -200,13 +200,18 @@ router.get('/schedule/batch', function (req, res) {
     });
 });
 
-// ------------------------------------------ POST
-
+// -------------------- POST endpoints --------------------
 
 /**
- * validates the input and schedules several activities, in the order given
+ * schedule several activities via api
+ *
+ * body: {"names": ["..."], "date": "YYYY-MM-DD", "time": "HH:mm", "mode": "JIT" | "ASAP"}
  */
-function scheduleBatch(res, {names, date, time, mode}) {
+router.post('/schedule/batch', parseJson, function (req, res) {
+
+    const {date, time, mode} = req.query;
+
+    let names;
 
     try {
         names = req.query.names && JSON.parse(req.query.names);
@@ -240,15 +245,6 @@ function scheduleBatch(res, {names, date, time, mode}) {
     selected.forEach(a => algorithm.schedule(a, actors, timestamp, mode));
 
     return res.json({activities: selected.map(a => serialize(a))});
-}
-
-/**
- * schedule several activities via api
- *
- * body: {"names": ["..."], "date": "YYYY-MM-DD", "time": "HH:mm", "mode": "JIT" | "ASAP"}
- */
-router.post('/schedule/batch', parseJson, function (req, res) {
-    return scheduleBatch(res, req.body || {});
 });
 
 /**
