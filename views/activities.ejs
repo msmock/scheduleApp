@@ -16,12 +16,6 @@ const options = {
 %>
 <div class="container">
     <h4><%= title %></h4>
-
-    <!-- Shows how many activities are selected -->
-    <div class="mb-2">
-        <span id="selectionInfo" class="text-muted">No activities selected</span>
-    </div>
-
     <div class="table-responsive">
         <table class="table table-striped table-hover align-middle">
             <thead>
@@ -47,7 +41,7 @@ const options = {
                                aria-label="Select <%= activities[i].name %>">
                     </td>
                     <td>
-                        <a href="activity?name=<%= activities[i].name %>"><%= activities[i].name %></a>
+                        <a href="activity?name=<%= encodeURIComponent(activities[i].name) %>"><%= activities[i].name %></a>
                     </td>
                     <td>
                         <%= activities[i].ordering %>
@@ -61,9 +55,9 @@ const options = {
                     <!-- the action link -->
                     <td>
                         <% if (activities[i].start && activities[i].end) { %>
-                            <a class="link-success" href="/activity/release?name=<%= activities[i].name %>">Release</a>
+                            <a class="link-success" href="/activity/release?name=<%= encodeURIComponent(activities[i].name) %>">Release</a>
                         <% } else { %>
-                            <a class="link-primary" href="/activity/dialog?name=<%= activities[i].name %>">Schedule</a>
+                            <a class="link-primary" href="/activity/dialog?name=<%= encodeURIComponent(activities[i].name) %>">Schedule</a>
                         <% } %>
                     </td>
                 </tr>
@@ -72,12 +66,22 @@ const options = {
             </tbody>
         </table>
     </div>
+
+    <!-- Batch action for the selected activities -->
+    <div class="mt-3">
+        <a id="batchLink" class="link-primary disabled pe-none text-muted" aria-disabled="true">
+            Schedule selected
+        </a>
+    </div>
 </div>
 
 <script>
-    const selectAll  = document.getElementById('selectAll');
+
+    const selectAll = document.getElementById('selectAll');
     const checkboxes = document.querySelectorAll('.activity-checkbox');
-    const info       = document.getElementById('selectionInfo');
+
+    const info = document.getElementById('selectionInfo');
+    const batchLink = document.getElementById('batchLink');
 
     // Returns an array with the names of all selected activities
     function getSelectedActivities() {
@@ -86,18 +90,31 @@ const options = {
             .map(cb => cb.dataset.name);
     }
 
-    // Updates the info text, the "select all" state and logs the selection
+    // Points the batch link at the selection, or deactivates it if nothing is selected
+    function updateBatchLink(selected) {
+
+        const hasSelection = selected.length > 0;
+
+        if (hasSelection) {
+            const params = new URLSearchParams({ names: JSON.stringify(selected) });
+            batchLink.href = `/activity/dialog/batch?${params}`;
+        } else {
+            batchLink.removeAttribute('href');
+        }
+
+        batchLink.classList.toggle('disabled', !hasSelection);
+        batchLink.classList.toggle('pe-none', !hasSelection);
+        batchLink.classList.toggle('text-muted', !hasSelection);
+        batchLink.setAttribute('aria-disabled', String(!hasSelection));
+    }
+
+    // Updates the info text, the "select all" state, the batch link and logs the selection
     function updateSelection() {
 
         const selected = getSelectedActivities();
-
-        info.textContent = selected.length === 0
-            ? 'No activities selected'
-            : `${selected.length} selected: ${selected.join(', ')}`;
-
-        // "select all" reflects the state of the row checkboxes
         selectAll.checked = selected.length === checkboxes.length && checkboxes.length > 0;
         selectAll.indeterminate = selected.length > 0 && selected.length < checkboxes.length;
+        updateBatchLink(selected);
 
         console.log('Selected activities:', selected);
     }
@@ -110,6 +127,9 @@ const options = {
 
     // React to each individual checkbox
     checkboxes.forEach(cb => cb.addEventListener('change', updateSelection));
+
+    // Sync on page load, e.g. when the browser restores checkboxes after "Back"
+    window.addEventListener('pageshow', updateSelection);
 </script>
 </body>
 </html>

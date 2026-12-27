@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+
+<%- include('./partials/head.ejs') %>
+
+<body>
+<%- include('./partials/nav.ejs') %>
+
+<div class="container">
+
+    <h4><%= title %></h4>
+    <p>Schedule selected activities:</p>
+
+    <form action="/activity/schedule/batch" method="get" class="col-md-6 col-lg-4">
+
+        <input type="hidden" name="names" value="<%= names %>">
+
+        <!-- the mode selection -->
+        <div class="form-check">
+            <input class="form-check-input" id="modeAsap" name="mode" type="radio" value="ASAP" checked/>
+            <label class="form-check-label" for="modeAsap">ASAP</label>
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" id="modeJit" name="mode" type="radio" value="JIT"/>
+            <label class="form-check-label" for="modeJit">JIT</label>
+        </div>
+
+        <!-- the date selection -->
+        <div class="mb-3">
+            <label for="date" class="form-label">Date</label>
+            <input class="form-control" id="date" name="date" type="text" value="2026-12-01"/>
+        </div>
+
+        <div class="mb-3">
+            <label for="time" class="form-label">Time</label>
+            <input class="form-control" id="time" name="time" type="text" value="18:00:00"/>
+        </div>
+
+        <input class="btn btn-primary" type="submit" value="Submit">
+
+    </form>
+</div>
+</body>
+</html>
+

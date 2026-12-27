@@ -7,6 +7,8 @@ const parseJson = express.json();
 
 const MODES = ['JIT', 'ASAP'];
 
+const debug = require('debug')('schedule:activity')
+
 /**
  * Serialize a value object to JSON. It converts Maps and Sets to JSON friendly values and
  * cuts circular references.
@@ -130,6 +132,7 @@ router.get('/release', function (req, res) {
 
 /**
  * open the schedule dialog for an activity
+ *
  * @param name the activity's name
  */
 router.get('/dialog', function (req, res) {
@@ -143,13 +146,73 @@ router.get('/dialog', function (req, res) {
     const {activities} = container;
     const activity = activities.get(name);
 
-    return res.render('scheduleForm', {title: `Activity: ${name}`, activity});
+    return res.render('scheduleBatchForm', {title: `Activity: ${name}`, activity});
 });
+
+/**
+ *
+ */
+router.get('/dialog/batch', function (req, res) {
+
+    const {names} = req.query;
+    return res.render('scheduleBatchForm', {title: 'Schedule', names: names});
+});
+
+/**
+ * schedule several activities
+ *
+ * query: names (JSON array), date, time, mode
+ */
+router.get('/schedule/batch', function (req, res) {
+
+    const {date, time, mode} = req.query;
+
+    names = JSON.parse(req.query.names);
+
+    if (!names || !date || !time || !mode)
+        return res.status(400).json({error: 'names, date, time and mode are required'});
+
+    if (!Array.isArray(names) || names.length === 0 ||
+        !names.every(n => typeof n === 'string' && n))
+        return res.status(400).json({error: 'names must be a non-empty array of strings'});
+
+    if (!MODES.includes(mode))
+        return res.status(400).json({error: `mode must be one of: ${MODES.join(', ')}`});
+
+    const timestamp = new Date(`${date}T${time}`).getTime();
+    if (Number.isNaN(timestamp))
+        return res.status(400).json({error: 'invalid date or time'});
+
+    const {activities, actors} = model.getContainer();
+    const uniqueNames = [...new Set(names)];
+
+    // check every name before scheduling anything
+    const missing = uniqueNames.filter(n => !activities.get(n));
+    if (missing.length)
+        return res.status(404).json({error: `activities not found: ${missing.join(', ')}`});
+
+    const selected = uniqueNames.map(n => activities.get(n));
+    selected.forEach(a => algorithm.schedule(a, actors, timestamp, mode));
+
+    return res.render('activities', {
+        title: 'Activities: ',
+        activities: Array.from(activities.values())
+    });
+});
+
+// ------------------------------------------ POST
+
 
 /**
  * validates the input and schedules several activities, in the order given
  */
 function scheduleBatch(res, {names, date, time, mode}) {
+
+    try {
+        names = req.query.names && JSON.parse(req.query.names);
+    } catch (e) {
+        return res.status(400).json({error: 'names must be valid JSON'});
+    }
 
     if (!names || !date || !time || !mode)
         return res.status(400).json({error: 'names, date, time and mode are required'});
@@ -178,23 +241,6 @@ function scheduleBatch(res, {names, date, time, mode}) {
 
     return res.json({activities: selected.map(a => serialize(a))});
 }
-
-/**
- * schedule several activities
- *
- * query: names (JSON array), date, time, mode
- */
-router.get('/schedule/batch', function (req, res) {
-
-    let names;
-    try {
-        names = req.query.names && JSON.parse(req.query.names);
-    } catch (e) {
-        return res.status(400).json({error: 'names must be valid JSON'});
-    }
-
-    return scheduleBatch(res, {...req.query, names});
-});
 
 /**
  * schedule several activities via api
@@ -251,13 +297,6 @@ router.post('/release', parseJson, loadActivity, function (req, res) {
     algorithm.release(activity, actors);
 
     return res.json({activity: serialize(res.locals.activity)});
-});
-
-/**
- * body: {"name": "..."}, returns the data the schedule dialog needs
- */
-router.post('/dialog', parseJson, loadActivity, function (req, res) {
-    return res.json({activity: serialize(res.locals.activity), modes: MODES});
 });
 
 module.exports = router;
