@@ -11,7 +11,9 @@ const condition = (changeValue, bound) =>
     item.value + changeValue >= 0 && item.value + changeValue <= bound;
 
 describe('searchJIT(time, condition)', () => {
+
   describe('with a decreasing timeline', () => {
+
     let state;
 
     before(() => {
@@ -36,6 +38,7 @@ describe('searchJIT(time, condition)', () => {
   });
 
   describe('with an increasing timeline', () => {
+
     let state;
 
     before(() => {

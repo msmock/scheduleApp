@@ -14,7 +14,7 @@ function activity(name) {
 // Treat both undefined and null as "not set"
 const isUnset = value => value === undefined || value === null;
 
-describe('release, dense (all due at the same time)', () => {
+describe('release activity with all the same due date', () => {
 
   let facility;
   let product;

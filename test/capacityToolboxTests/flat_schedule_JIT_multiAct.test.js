@@ -11,11 +11,16 @@ function activity(name) {
   return act;
 }
 
-describe('flat schedule (JIT, two activities sharing facilities)', () => {
+/**
+ * test with an activities with have no child activities
+ */
+describe('schedule two activities with no child activities sharing actors JIT', () => {
+
   let first;
   let second;
 
   before(() => {
+
     const act1 = activity('Test Activity 1');
     const act2 = activity('Test Activity 2');
 
@@ -33,6 +38,7 @@ describe('flat schedule (JIT, two activities sharing facilities)', () => {
   });
 
   describe('first activity', () => {
+
     it('schedules Facility 1 last', () => {
       const a = first.get('Use Facility 1');
       assert.equal(a.end, 1000);

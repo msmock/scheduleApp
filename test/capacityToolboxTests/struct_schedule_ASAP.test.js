@@ -3,7 +3,8 @@ const assert = require('node:assert/strict');
 const algorithm = require('../../lib/algorithm');
 const {model, createActors, actionsByName} = require('./helpers');
 
-describe('structured schedule (ASAP)', () => {
+
+describe('schedule an activity with child activities ASAP', () => {
 
     let actions;
 

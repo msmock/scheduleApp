@@ -7,7 +7,7 @@ DEBUG=schedule:* npm start
 node --test
 
 # Run a specific test file
-node --test capacityToolboxTests/booking_flat.test.js
+node --test capacityToolboxTests/flat_booking.test.js
 
 # Browser app
 http://localhost:3000
@@ -51,6 +51,7 @@ curl -X POST http://localhost:3000/activity/release -H "Content-Type: applicatio
 
 # Tasks
 
+## DONE: 
 - DONE: Write a initializer which adds all actors and activities;
 - DONE: Build the core views;
 - DONE: Add actions to schedule and release activities;
@@ -59,10 +60,9 @@ curl -X POST http://localhost:3000/activity/release -H "Content-Type: applicatio
 - DONE: Adapt capacity planning to select from actors which fit best.
 - TDONE: make activities selectable and implement a 'schedule selected' function
 
-- TBD: fix bug in JIT planning of appModel.js
+## TODO
+- **TBD: fix bug in JIT planning of bugModel.js**
 - TBD: add a calendar to actors
-
-
 
 
 # Review results

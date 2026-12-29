@@ -7,17 +7,22 @@ const condition = (changeValue, bound) =>
     item.value + changeValue >= 0 && item.value + changeValue <= bound;
 
 describe('jamJIT(time, condition, duration)', () => {
+
   let state;
 
   before(() => {
+
     state = _model.createState('capacity');
     state.setValue(0, 0);
+
     // blocked from 1000 - 2000
     state.setValue(1000, 1);
     state.setValue(2000, 0);
+
     // blocked from 2500 - 3000
     state.setValue(2500, 1);
     state.setValue(3000, 0);
+
     // blocked after 5000
     state.setValue(5000, 1);
   });

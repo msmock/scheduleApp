@@ -3,10 +3,13 @@ const assert = require('node:assert/strict');
 const algorithm = require('../../lib/algorithm');
 const { model, createActors, actionsByName } = require('./helpers');
 
-describe('flat schedule (JIT)', () => {
+
+describe('schedule an activity with no child activities JIT', () => {
+
   let actions;
 
   before(() => {
+
     const activity = model.createActivity('Test Activity', 'Series');
     activity.buildAction('Produce Product 1', ['Product 1'], { quantity: 5, duration: 0 });
     activity.buildAction('Use Facility 1', ['Facility 1'], { quantity: 1, duration: 3000 });

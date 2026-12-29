@@ -4,9 +4,10 @@ const toolbox = require('../../lib/capacityPlanning');
 
 /**
  * Creates an actor with a 'capacity' state and the capacity planning policies.
+ *
  * @param {string} name
  * @param {number} bound upper bound of the capacity state
- * @param {Array<[number, number]>} values [time, value] pairs to set
+ * @param values
  */
 function createActor(name, bound, values) {
 
@@ -24,9 +25,13 @@ function createActor(name, bound, values) {
   return actor;
 }
 
-/** Creates a Map name -> actor from a list of [name, bound, values] definitions. */
+/**
+ * Creates a Map name -> actor from a list of [name, bound, values] definitions.
+ */
 function createActors(definitions) {
+
   const actors = new Map();
+
   for (const [name, bound, values] of definitions) {
     const actor = createActor(name, bound, values);
     actors.set(actor.name, actor);
@@ -34,7 +39,9 @@ function createActors(definitions) {
   return actors;
 }
 
-/** Collects all leaf nodes (actions) of an activity tree, recursing into child activities. */
+/**
+ * Collects all leaf nodes (actions) of an activity tree, recursing into child activities.
+ */
 function leafActions(node) {
   if (Array.isArray(node.children) && node.children.length > 0) {
     return node.children.flatMap(leafActions);
@@ -42,7 +49,9 @@ function leafActions(node) {
   return [node];
 }
 
-/** Returns a Map name -> action for all actions in the tree. */
+/**
+ * Returns a Map name -> action for all actions in the tree.
+ */
 function actionsByName(activity) {
   return new Map(leafActions(activity).map(action => [action.name, action]));
 }

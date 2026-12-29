@@ -12,7 +12,7 @@ function activity(name) {
     return act;
 }
 
-describe('select resource option', () => {
+describe('test selection from actor options', () => {
 
     let act_1;
     let act_2;

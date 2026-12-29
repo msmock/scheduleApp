@@ -41,7 +41,7 @@ app.use('/api/v1/activity', activityApi);
 app.use('/api/v1/actor', actorApi);
 
 // initialize the world model
-const initializer = require('./appModel');
+const initializer = require('./bugModel');
 initializer.init();
 
 // catch 404 and forward to error handler
@@ -49,16 +49,27 @@ app.use(function(req, res, next) {
   next(createError(404));
 });
 
-// error handler
-app.use(function(err, req, res, next) {
-  // set locals, only providing error in development
-  res.locals.message = err.message;
-  res.locals.error = req.app.get('env') === 'development' ? err : {};
 
-  // render the error page
-  res.status(err.status || 500);
-  res.render('error');
+/**
+ * error handler
+ */
+app.use((err, req, res, next) => {
+
+  // if a response is already streaming, let Express close it
+  if (res.headersSent) return next(err);
+
+  const status = err.status || err.statusCode || 500;
+  if (status >= 500) console.error(err);
+
+  // don't leak internal error details outside development
+  const message = isDev || status < 500 ? err.message : 'Internal Server Error';
+  res.status(status);
+
+  if (req.originalUrl.startsWith('/api/')) {
+    return res.json({error: {status, message}});
+  }
+
+  res.render('error', {message, error: isDev ? err : {}});
 });
-
 
 module.exports = app;

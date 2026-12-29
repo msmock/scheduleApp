@@ -13,12 +13,15 @@ function activity(name) {
 // Treat both undefined and null as "not set"
 const isUnset = value => value === undefined || value === null;
 
-describe('release, loose (due dates spread out)', () => {
+
+describe('release activity with distributed due dates', () => {
+
   let facility;
   let product;
   let activities;
 
   before(() => {
+
     const actors = createActors([
       ['Facility 1', 1, [[0, 0]]],
       ['Product 1', 200, [[0, 0]]]
