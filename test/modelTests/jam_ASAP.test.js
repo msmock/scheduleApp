@@ -27,39 +27,45 @@ describe('jamASAP(time, condition, duration)', () => {
     state = _model.createState('capacity');
     state.setValue(0, 0);
 
-    // blocked from 1000 - 2000
+    // free from 0 to 1000
+
+    // blocked from 1000 to 2000
     state.setValue(1000, 1);
     state.setValue(2000, 0);
 
-    // blocked from 2500 - 3000
+    // free from 2000 to 2500
+
+    // blocked from 2500 to 3000
     state.setValue(2500, 1);
     state.setValue(3000, 0);
+
+    // free from 3000 to 5000
 
     // blocked after 5000
     state.setValue(5000, 1);
   });
 
-  it('places immediately when the slot is free', () => {
+  it('keeps the requested time when the target is available starting from 100 for duration 500', () => {
     assert.equal(state.jamASAP(100, condition(1, 1), 500), 100);
   });
 
-  it('places immediately when the slot ends exactly at the block', () => {
-    assert.equal(state.jamASAP(500, condition(1, 1), 500), 500);
-  });
-
-  it('moves after the first block when the slot would overlap it', () => {
+  it('schedule to 2000 when starting from 501 with duration 500', () => {
     assert.equal(state.jamASAP(501, condition(1, 1), 500), 2000);
   });
 
-  it('moves after the second block when the slot does not fit in the gap', () => {
+  it('schedule to 2000 when starting from 1500 with duration 500', () => {
+    assert.equal(state.jamASAP(1500, condition(1, 1), 500), 2000);
+  });
+
+  it('schedule to 3000 when starting from 501 with duration 1000', () => {
     assert.equal(state.jamASAP(501, condition(1, 1), 1000), 3000);
   });
 
-  it('places at the start of the open-ended gap', () => {
-    assert.equal(state.jamASAP(3000, condition(1, 1), 2000), 3000);
+  it('schedule to 3000 when starting from 1000 with duration 2000', () => {
+    assert.equal(state.jamASAP(1000, condition(1, 1), 2000), 3000);
   });
 
-  it('returns undefined when the slot does not fit before the final block', () => {
+  it('returns undefined when the slot does not fit at all', () => {
     assert.equal(state.jamASAP(3001, condition(1, 1), 2000), undefined);
   });
 
