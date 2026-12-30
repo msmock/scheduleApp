@@ -3,11 +3,15 @@ line:
 
 DEBUG=schedule:* npm start  
 
-# Run all test files in the test directory
+# Tests 
+
+## Run all test files in the test directory
 node --test
 
-# Run a specific test file
-node --test capacityToolboxTests/flat_booking.test.js
+## Run a specific test file 
+
+## DEBUG a specific test file
+DEBUG=schedule:* node --test test/modelTests/jam_JIT.test.js
 
 # Browser app
 http://localhost:3000
@@ -16,7 +20,7 @@ http://localhost:3000
 
 ## Actors
 
-# Query 
+### Query 
 
 To query an actor, do:
 ```
@@ -36,13 +40,13 @@ curl -X POST http://localhost:3000/actor -H "Content-Type: application/json" -d 
 curl -X POST http://localhost:3000/activity -H "Content-Type: application/json" -d '{"name":"Act 2"}'
 ```
 
-## Schedule
+### Schedule
 
 ```
 curl -X POST http://localhost:3000/activity/schedule -H "Content-Type: application/json" -d '{"name":"Act 2","date":"2027-01-15","time":"14:30","mode":"ASAP"}'
 ```
 
-## Release
+### Release
 
 ```
 curl -X POST http://localhost:3000/activity/release -H "Content-Type: application/json" -d '{"name":"Act 2"}'

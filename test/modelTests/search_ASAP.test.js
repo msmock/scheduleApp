@@ -3,12 +3,20 @@ const assert = require('node:assert/strict');
 const _model = require('../../lib/model');
 
 /**
- * Condition used when searching: the sum of the value and the change must be
- * >= 0 (lower bound) and <= bound (upper bound).
- */
-const condition = (changeValue, bound) =>
-  (item, index, timeline) =>
-    item.value + changeValue >= 0 && item.value + changeValue <= bound;
+ * The condition used in the search on the states. Return true or false depending on whether
+ * the condition is fulfilled or not.
+ *
+ * Factory function that builds a predicate (a true/false test). The predicate checks whether
+ * applying a change to an item's value would keep it within the range 0 to bound.
+ *
+ * valueOfChange - the value of the change to be applied
+ * bound - the state value upper bound
+ *
+ * returns - the condition to be evaluated
+ **/
+const condition = (valueOfChange, bound) => {
+  return (item) => ((item.value + valueOfChange >= 0) && (item.value + valueOfChange <= bound));
+}
 
 describe('searchASAP(time, condition)', () => {
   let state;
