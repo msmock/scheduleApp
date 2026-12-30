@@ -55,6 +55,8 @@ app.use(function(req, res, next) {
  */
 app.use((err, req, res, next) => {
 
+  const isDev = true;
+
   // if a response is already streaming, let Express close it
   if (res.headersSent) return next(err);
 

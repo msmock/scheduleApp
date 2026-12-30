@@ -41,7 +41,7 @@ const options = {
                                aria-label="Select <%= activities[i].name %>">
                     </td>
                     <td>
-                        <a href="activity?name=<%= encodeURIComponent(activities[i].name) %>"><%= activities[i].name %></a>
+                        <a href="/activity?name=<%= encodeURIComponent(activities[i].name) %>"><%= activities[i].name %></a>
                     </td>
                     <td>
                         <%= activities[i].ordering %>

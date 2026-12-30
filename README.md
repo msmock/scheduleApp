@@ -1,26 +1,30 @@
-The apps toolbox uses debug for logging. To activate use the debug prefix on the command
-line:
+# Schedule App
 
+The library uses debug for logging. To activate use the debug prefix on the command line:
+```
 DEBUG=schedule:* npm start  
+```
 
-# Tests 
+The UI is provided as browser app at
+```
+http://localhost:3000
+```
 
-## Run all test files in the test directory
+## Tests 
+
+### Run all test files in the test directory
 node --test
 
-## Run a specific test file 
+### Run a specific test file 
 
-## DEBUG a specific test file
-DEBUG=schedule:* node --test test/modelTests/jam_JIT.test.js
+### DEBUG a specific test file
+DEBUG=schedule:* node --test test/modelTests/jam_JIT_simple.test.js
 
-# Browser app
-http://localhost:3000
+## API 
 
-# API 
+### Actors
 
-## Actors
-
-### Query 
+#### Query 
 
 To query an actor, do:
 ```
@@ -32,30 +36,30 @@ To query an actor state, do:
 curl -X POST http://localhost:3000/actor -H "Content-Type: application/json" -d '{"name":"Ingredient 1", "state":"capacity"}'
 ```
 
-## Activity
+### Activity
 
-### Query
+#### Query
 
 ```
 curl -X POST http://localhost:3000/activity -H "Content-Type: application/json" -d '{"name":"Act 2"}'
 ```
 
-### Schedule
+#### Schedule
 
 ```
 curl -X POST http://localhost:3000/activity/schedule -H "Content-Type: application/json" -d '{"name":"Act 2","date":"2027-01-15","time":"14:30","mode":"ASAP"}'
 ```
 
-### Release
+#### Release
 
 ```
 curl -X POST http://localhost:3000/activity/release -H "Content-Type: application/json" -d '{"name":"Act 2"}'
 ```
 
 
-# Tasks
+## Tasks
 
-## DONE: 
+### DONE: 
 - DONE: Write a initializer which adds all actors and activities;
 - DONE: Build the core views;
 - DONE: Add actions to schedule and release activities;
@@ -64,14 +68,14 @@ curl -X POST http://localhost:3000/activity/release -H "Content-Type: applicatio
 - DONE: Adapt capacity planning to select from actors which fit best.
 - TDONE: make activities selectable and implement a 'schedule selected' function
 
-## TODO
+### TODO
 - **TBD: fix bug in JIT planning of bugModel.js**
 - TBD: add a calendar to actors
 
 
-# Review results
+## Review results
 
-## Medium priority
+### Medium priority
 
 - **Redundant reset in `release()`** (`algorithm.js:80-81`) — `activity.end`/`activity.start` are set to `undefined`
   *inside* the `forEach` over children, so it happens once per child instead of once per activity. Harmless but worth

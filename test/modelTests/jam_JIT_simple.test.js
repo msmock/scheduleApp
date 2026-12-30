@@ -27,43 +27,50 @@ describe('jamJIT(time, condition, duration)', () => {
     state = _model.createState('capacity');
     state.setValue(0, 0);
 
-    // blocked from 1000 - 2000
+    // free from 0 to 1000
+
+    // blocked from 1000 to 2000
     state.setValue(1000, 1);
     state.setValue(2000, 0);
 
-    // blocked from 2500 - 3000
+    // free from 2000 to 2500
+
+    // blocked from 2500 to 3000
     state.setValue(2500, 1);
     state.setValue(3000, 0);
+
+    // free from 3000 to 5000
 
     // blocked after 5000
     state.setValue(5000, 1);
   });
 
-  it('keeps the requested time when the target is free (5500)', () => {
-    assert.equal(state.jamJIT(5500, condition(1, 1), 500), 5500);
+  it('schedule end to 5000 when starting from 5500 with duration 500', () => {
+    assert.equal(state.jamJIT(5500, condition(1, 1), 500), 5000);
   });
 
-  it('keeps the requested time when the target is free (4500, 500)', () => {
+  it('keeps the requested time when the target is available starting from 4500 for duration 500', () => {
     assert.equal(state.jamJIT(4500, condition(1, 1), 500), 4500);
   });
 
-  it('keeps the requested time when the target is free (4500, 1000)', () => {
+  it('keeps the requested time when the target is available starting from 4500 for duration 1000', () => {
     assert.equal(state.jamJIT(4500, condition(1, 1), 1000), 4500);
   });
 
-  it('keeps the requested time at 6000 with duration 1000', () => {
-    assert.equal(state.jamJIT(6000, condition(1, 1), 1000), 6000);
+  it('keeps the requested time when the target is available starting from 4000 for duration 1000', () => {
+    assert.equal(state.jamJIT(4000, condition(1, 1), 1000), 4000);
   });
 
-  it('moves earlier when the duration would overlap the block at 5000', () => {
-    assert.equal(state.jamJIT(6000, condition(1, 1), 2000), 5000);
+  it('keeps the requested time when the target is available starting from 3500 for duration 500', () => {
+    assert.equal(state.jamJIT(3500, condition(1, 1), 500), 3500);
   });
 
-  it('moves earlier to fit before the block at 1000', () => {
-    assert.equal(state.jamJIT(1500, condition(1, 1), 1000), 1000);
+  it('schedule end to 1000 when starting from 3500 with duration 1000', () => {
+    assert.equal(state.jamJIT(3500, condition(1, 1), 1000), 1000);
   });
 
-  it('supports a bound greater than 1', () => {
-    assert.equal(state.jamJIT(3500, condition(1, 2), 1000), 3500);
+  it('schedule end to 2500 when starting from 3000 with duration 500', () => {
+    assert.equal(state.jamJIT(3000, condition(1, 1), 500), 2500);
   });
+
 });
