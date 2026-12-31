@@ -1,4 +1,4 @@
-// Runs all unit tests with the Node.js built-in test modelTests (Node 20+).
+// Runs all unit tests with the Node.js built-in test model (Node 20+).
 // Equivalent to: node --test   (or: node suite.js)
 const { run } = require('node:test');
 const { spec } = require('node:test/reporters');
@@ -6,7 +6,7 @@ const path = require('node:path');
 
 const tests = [
   'jam_ASAP',
-  'jam_JIT',
+  'jam_JIT_simple',
   'search_ASAP',
   'search_JIT'
 ];
