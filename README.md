@@ -56,7 +56,6 @@ curl -X POST http://localhost:3000/activity/schedule -H "Content-Type: applicati
 curl -X POST http://localhost:3000/activity/release -H "Content-Type: application/json" -d '{"name":"Act 2"}'
 ```
 
-
 ## Tasks
 
 ### DONE: 
@@ -66,10 +65,11 @@ curl -X POST http://localhost:3000/activity/release -H "Content-Type: applicatio
 - DONE: Add Gantt Chart
 - DONE: adjust timelines in Gantt to fill the whole area
 - DONE: Adapt capacity planning to select from actors which fit best.
-- TDONE: make activities selectable and implement a 'schedule selected' function
+- DONE: make activities selectable and implement a 'schedule selected' function
+- DONE: fixed bug in JIT planning
 
 ### TODO
-- **TBD: fix bug in JIT planning of bugModel.js**
+- TBD: fix new bug in JIT planning
 - TBD: add a calendar to actors
 
 

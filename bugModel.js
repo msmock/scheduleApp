@@ -8,6 +8,7 @@ const toolbox = require('./lib/capacityPlanning');
 const SECOND = 1000;
 const MINUTE = 60 * SECOND;
 const HOUR = 60 * MINUTE;
+const DAY = 24 * HOUR;
 
 /**
  * sort of template to create an activity
@@ -22,14 +23,19 @@ function buildActivity(name) {
     // first child activity
     const child_1 = activity.buildActivity('Child 1', 'Series');
 
-    child_1.buildAction("Use Facility 1", ["Facility 1", "Facility 2"], {
-        quantity: 1,
-        duration: 10*MINUTE
+    child_1.buildAction('Produce Product 1', ['Product 1'], {
+        quantity: 5,
+        duration: 0
     });
 
-    child_1.buildAction('Use Facility 3', ['Facility 3'], {
+    child_1.buildAction('Use Facility 1', ['Facility 1'], {
         quantity: 1,
-        duration: 2 * HOUR// 2 hours
+        duration: HOUR
+    });
+
+    child_1.buildAction('Use Facility 2', ['Facility 2'], {
+        quantity: 1,
+        duration: 2 * HOUR
     });
 
     return activity;
@@ -59,6 +65,18 @@ function init() {
     activity = buildActivity('Act 6');
     model.getContainer().activities.set(activity.name, activity);
 
+    activity = buildActivity('Act 7');
+    model.getContainer().activities.set(activity.name, activity);
+
+    activity = buildActivity('Act 8');
+    model.getContainer().activities.set(activity.name, activity);
+
+    activity = buildActivity('Act 9');
+    model.getContainer().activities.set(activity.name, activity);
+
+    activity = buildActivity('Act 10');
+    model.getContainer().activities.set(activity.name, activity);
+
     /**
      * actors
      */
@@ -82,7 +100,7 @@ function init() {
     // new actor
     actor = model.createActor('Facility 2');
     state = actor.buildState('capacity');
-    state.bound = 1;
+    state.bound = 2;
     state.setValue(0, 0);
 
     // set actor's policies
@@ -93,9 +111,9 @@ function init() {
     actors.set(actor.name, actor);
 
     // new actor
-    actor = model.createActor('Facility 3');
+    actor = model.createActor('Product 1');
     state = actor.buildState('capacity');
-    state.bound = 2;
+    state.bound = 200;
     state.setValue(0, 0);
 
     // set actor's policies
