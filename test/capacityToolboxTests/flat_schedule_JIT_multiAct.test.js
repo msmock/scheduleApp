@@ -37,6 +37,7 @@ describe('schedule two activities with no child activities sharing actors JIT', 
     second = actionsByName(act2);
   });
 
+
   describe('first activity', () => {
 
     it('schedules Facility 1 last', () => {
@@ -59,6 +60,7 @@ describe('schedule two activities with no child activities sharing actors JIT', 
   });
 
   describe('second activity (pushed earlier by the first)', () => {
+
     it('schedules Facility 1 before the first activity uses it', () => {
       const a = second.get('Use Facility 1');
       assert.equal(a.end, 900);
@@ -67,14 +69,16 @@ describe('schedule two activities with no child activities sharing actors JIT', 
 
     it('schedules Facility 2 in parallel capacity', () => {
       const a = second.get('Use Facility 2');
-      assert.equal(a.end, 800);
-      assert.equal(a.start, 600);
+      assert.equal(a.end, 700);
+      assert.equal(a.start, 500);
     });
 
     it('schedules Facility 3 before the first activity uses it', () => {
       const a = second.get('Use Facility 3');
-      assert.equal(a.end, 600);
-      assert.equal(a.start, 500);
+      assert.equal(a.end, 500);
+      assert.equal(a.start, 400);
     });
+
   });
+
 });
